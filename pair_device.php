@@ -11,8 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pair'])) {
     $device_type = isset($_POST['device_type']) ? trim($_POST['device_type']) : 'smartwatch';
     $device_name = isset($_POST['device_name']) ? trim($_POST['device_name']) : 'My Device';
 
-    $token = '';
-    for ($i = 0; $i < 32; $i++) $token .= dechex(mt_rand(0, 15));
+    $token = bin2hex(random_bytes(16));
 
     try {
         $stmt = $db->prepare("
