@@ -66,7 +66,7 @@ if (isLoggedIn()) {
                 <button class="ml-button ml-button-primary" type="submit">Sign in</button>
             </form>
             <div class="ml-auth-links">
-                <a href="login_fingerprint.php">Sign in with a passkey</a>
+
                 <p>New mother or guardian? <a href="signup.php">Create an account</a></p>
             </div>
         </section>
