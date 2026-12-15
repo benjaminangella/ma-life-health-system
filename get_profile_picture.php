@@ -50,7 +50,8 @@ $initial = strtoupper(substr($user['full_name'], 0, 1));
     var input = document.getElementById('profilePictureInput');
     var circle = document.getElementById('profilePictureCircle');
     
-    if (input) {
+    if (input && circle) {
+        circle.addEventListener('click', function() { input.click(); });
         input.addEventListener('change', function() {
             if (!this.files || !this.files.length) return;
             
@@ -69,7 +70,7 @@ $initial = strtoupper(substr($user['full_name'], 0, 1));
                 circle.style.opacity = '1';
                 if (data.success) {
                     // Replace contents with new image
-                    circle.innerHTML = '<img src="' + data.url + '?t=' + Date.now() + '" style="width:100%; height:100%; object-fit:cover;" alt="Profile">';
+                    var img = document.createElement('img'); img.src = data.url + '?t=' + Date.now(); img.alt = 'Profile'; img.style.cssText = 'width:100%;height:100%;object-fit:cover'; circle.replaceChildren(img);
                 } else {
                     malifeNotice('Upload failed: ' + (data.error || 'Unknown error'), document.querySelector('input[type=file]'));
                 }
