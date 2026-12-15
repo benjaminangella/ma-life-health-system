@@ -26,7 +26,8 @@ if ($file['error'] !== UPLOAD_ERR_OK) {
     exit;
 }
 
-if (!in_array($file['type'], $allowed_types)) {
+$mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+if (!in_array($mime, $allowed_types, true) || !getimagesize($file['tmp_name'])) {
     echo json_encode(array('error' => 'Only JPG, PNG, GIF, or WebP images allowed'));
     exit;
 }
@@ -42,8 +43,8 @@ if (!is_dir($upload_dir)) {
     mkdir($upload_dir, 0755, true);
 }
 
-$ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-$new_name = 'profile_' . $_SESSION['user_id'] . '_' . time() . '.' . $ext;
+$ext = ['image/jpeg'=>'jpg','image/png'=>'png','image/gif'=>'gif','image/webp'=>'webp'][$mime];
+$new_name = 'profile_' . $_SESSION['user_id'] . '_' . bin2hex(random_bytes(16)) . '.' . $ext;
 $dest = $upload_dir . $new_name;
 
 if (!move_uploaded_file($file['tmp_name'], $dest)) {
@@ -57,7 +58,7 @@ $db = getDB();
 $stmt = $db->prepare("SELECT profile_picture FROM users WHERE id = ?");
 $stmt->execute(array($_SESSION['user_id']));
 $old = $stmt->fetchColumn();
-if ($old && file_exists($upload_dir . $old)) {
+if ($old && basename($old) === $old && file_exists($upload_dir . $old)) {
     @unlink($upload_dir . $old);
 }
 
