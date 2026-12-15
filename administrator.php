@@ -127,7 +127,6 @@ $session_remaining = getSessionRemaining();
             <h2>Administrator</h2>
             <nav>
                 <a href="administrator.php" class="active"><i class="fas fa-home"></i> Dashboard</a>
-                <a href="register_fingerprint.php"><i class="fas fa-fingerprint"></i> Register Fingerprint</a>
                 <a href="admin_notes.php" style="position:relative;"><i class="fas fa-sticky-note"></i> My Notes & Files
                     <?php if ($unread_notes > 0): ?><span class="badge-count"><?php echo $unread_notes; ?></span><?php endif; ?>
                 </a>
